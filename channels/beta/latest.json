@@ -2,18 +2,18 @@
   "schema": 1,
   "product": "ge007-online-hd",
   "channel": "beta",
-  "version": "0.1.0-preview.1",
-  "published": "2026-12-04T00:00:00Z",
+  "version": "0.1.0-preview.2",
+  "published": "2026-12-04T23:16:55Z",
   "protocol": 2,
   "min_compatible": "0.1.0-preview.0",
   "package": {
-    "url": "https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases/releases/download/v0.1.0-preview.1/GoldenEye007-Online-HD-launcher-v0.1.0-preview.1-update.zip",
-    "size": 1186928,
-    "sha256": "7dd3d07f37d651c1a2c2bf7b45e970b1edd86930958241ee6c190d5c90bc4628"
+    "url": "https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases/releases/download/v0.1.0-preview.2/GoldenEye007-Online-HD-launcher-v0.1.0-preview.2-update.zip",
+    "size": 2403157,
+    "sha256": "e1f329bf86e57992cffeac222687ce80a98cf1ecfafb5a679479f8f9a44c74a5"
   },
   "notes": [
-    "Online 2-4 jugadores (lockstep), salas con codigo de 6 caracteres",
-    "Launcher tematico y actualizador firmado (Ed25519 + SHA-256)",
-    "Preview: el juego real aun no se ha validado con ROM (ver KNOWN_ISSUES)"
+    "Nueva identidad visual: logo original e icono en launcher, EXE y accesos directos",
+    "Launcher renovado: intro animada, transiciones e iconografia",
+    "Online 2-4 jugadores y actualizaciones firmadas"
   ]
 }

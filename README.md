@@ -19,8 +19,7 @@ Repositorio **público de distribución** del launcher y del canal de actualizac
 
 ## Estado
 
-`v0.1.0-preview.1` — **PREVIEW experimental**. La release está en **borrador** hasta que el juego
-completo se valide con una ROM real (ver [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)).
+`v0.1.0-preview.2` — **Beta experimental** (prerelease): nueva identidad visual y launcher renovado. Ejecutables sin firma Authenticode: SmartScreen avisa y Microsoft Defender puede marcar el launcher como falso positivo (ver [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)).
 
 ## Verificar un manifiesto
 
