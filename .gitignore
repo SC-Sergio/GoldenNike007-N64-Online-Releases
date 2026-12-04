@@ -1,0 +1,15 @@
+# never publish game data, keys or binaries in git (binaries go to GitHub Releases)
+*.z64
+*.n64
+*.v64
+*.eep
+*.sra
+*.fla
+*.mpk
+*.key
+*.pem
+.env
+*.exe
+*.dll
+*.zip
+game/
