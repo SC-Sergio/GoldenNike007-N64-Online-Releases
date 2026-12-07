@@ -2,18 +2,18 @@
   "schema": 1,
   "product": "ge007-online-hd",
   "channel": "beta",
-  "version": "0.1.0-preview.2",
-  "published": "2026-12-04T23:16:55Z",
+  "version": "0.1.0-preview.3",
+  "published": "2026-12-07T02:49:46Z",
   "protocol": 2,
   "min_compatible": "0.1.0-preview.0",
   "package": {
-    "url": "https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases/releases/download/v0.1.0-preview.2/GoldenEye007-Online-HD-launcher-v0.1.0-preview.2-update.zip",
-    "size": 2403157,
-    "sha256": "e1f329bf86e57992cffeac222687ce80a98cf1ecfafb5a679479f8f9a44c74a5"
+    "url": "https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases/releases/download/v0.1.0-preview.3/GoldenEye007-Online-HD-launcher-v0.1.0-preview.3-update.zip",
+    "size": 3161770,
+    "sha256": "aec6d52cf46c7d568917d4a37258bdf8d223bd58f790356010206b2d9a810819"
   },
   "notes": [
-    "Nueva identidad visual: logo original e icono en launcher, EXE y accesos directos",
-    "Launcher renovado: intro animada, transiciones e iconografia",
-    "Online 2-4 jugadores y actualizaciones firmadas"
+    "Instalador completo: prepara el motor en tu PC (sin compiladores ni comandos)",
+    "Reparar repara: repone ficheros del launcher y reconstruye el motor",
+    "Si falta el motor se muestra Instalacion incompleta (antes decia Estas al dia)"
   ]
 }

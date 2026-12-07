@@ -1,4 +1,4 @@
-# Problemas conocidos — v0.1.0-preview.2
+# Problemas conocidos — v0.1.0-preview.3
 
 ## Pendiente de verificar con varios PCs
 
@@ -19,7 +19,8 @@
 6. Los códigos de sala son locales al servidor del anfitrión (no hay directorio global).
 7. Sin reconexión a una partida en curso (el jugador caído vuelve en la siguiente).
 8. Sin anti-trampas (lockstep confía en los clientes).
-9. Windows pide permiso de firewall para `ge007-netserver.exe` la primera vez que se crea una sala.
+9. Windows pide permiso de firewall para `ge007-netserver.exe` la primera vez que se crea una sala
+   (hay que pulsar **Permitir**; el instalador no lo configura porque requeriría administrador).
 
 ## Funciones no implementadas
 
@@ -30,31 +31,39 @@
 13. Selección visual de escenarios con miniaturas, iconos dinámicos de mando, aim-assist.
 14. La sala del juego es el overlay F9/F10 heredado del fork (funcional pero de estilo "herramienta");
     no hay todavía un menú principal rediseñado dentro del juego.
-15. Instalador `Setup.exe`: no se genera (el portable es suficiente).
+15. ~~Instalador `Setup.exe` sin motor~~ **Resuelto en preview.3**: el instalador público construye
+    el motor en el PC del jugador (ENGINE_LOCAL_BUILD.md). Requisitos: Internet la primera vez
+    (~220 MB), ~3 GB libres durante la instalación, 2–15 min.
+15b. La preparación del motor construye la región USA y, si la ROM instalada es PAL/JP, también
+    esa región. Si importas una ROM PAL/JP después, el launcher marca el motor como "antiguo" y
+    Preparar/Reparar añade esa región (PAL/JP siguen siendo experimentales en el port).
+15c. Si los servidores de MSYS2/GitHub/python.org no están disponibles o un paquete fijado
+    desaparece del espejo, la preparación falla con un mensaje claro (hay 3 espejos para MSYS2);
+    habrá que publicar una receta nueva.
 
 ## Distribución
 
 16. Ejecutables sin firma Authenticode → aviso de SmartScreen.
-16b. **Microsoft Defender marca el launcher como `Trojan:Win32/Bearfoos.A!ml`** (falso positivo de
-    la heurística de *machine learning*: el escaneo bajo demanda lo da por limpio, pero la
-    protección en tiempo real lo pone en cuarentena 1–3 min después de ejecutarlo). Le ocurrió a
-    preview.1 el 2026-12-04 03:04 (por eso desapareció la carpeta de Descargas) y a builds de
-    **todos** los builds de preview.2 probados (18:57 sin detección en ~15 min; 19:13, 19:29 y
-    19:35 en cuarentena 1–3 min después de ejecutarlos). Probado sin éxito: quitar los procesos
-    PowerShell ocultos (portapapeles y accesos directos ahora con API nativa), metadatos de versión
-    e icono, rutas de compilación eliminadas o con usuario genérico. El escaneo bajo demanda
-    (`MpCmdRun -Scan -ScanType 3`) siempre da "no threats"; la detección llega de la protección en
-    tiempo real tras la ejecución (veredicto ML/nube).
-    **Consecuencia:** la release pública preview.2 NO se publicó (no supera la comprobación de
-    seguridad, y el actualizador instalaría un EXE que Defender borraría después).
-    **Solución:** (1) el propietario envía el EXE a Microsoft como falso positivo
-    (https://www.microsoft.com/wdsi/filesubmission, "Software developer"), (2) firma Authenticode
-    (certificado de firma de código / Azure Trusted Signing), (3) en su PC, el propietario puede
-    restaurarlo desde Seguridad de Windows → Historial de protección → Permitir en el dispositivo.
-    Ver CONTINUITY.md.
+16b. **Microsoft Defender marcó preview.1 y preview.2 como `Trojan:Win32/Bearfoos.A!ml`** (falso
+    positivo de la heurística de *machine learning* en la nube; el escaneo bajo demanda siempre los
+    daba por limpios). Historial en el PC del propietario: 12 detecciones el 2026-12-04 entre las
+    03:04 y las 20:13, todas del launcher (por eso desapareció la carpeta de Descargas).
+    **preview.3 (2026-12-06):** 0 detecciones en 24 h tras ejecutar launcher, instalador, shim y el
+    motor compilado varias veces; escaneo bajo demanda de los artefactos y de una instalación limpia:
+    "no threats". Cambios que pueden influir (sin garantía): CRT estático, binarios nuevos. Un
+    veredicto ML puede llegar más tarde o en otros PCs: la reputación de un EXE nuevo y sin firma es
+    baja por definición. No se ha desactivado ni excluido nada en Defender.
+    **Solución definitiva (la decide el propietario):** (1) enviar `Setup.exe` y el launcher a
+    https://www.microsoft.com/wdsi/filesubmission como "Software developer → falso positivo"
+    (requiere iniciar sesión con su cuenta); (2) firma Authenticode (certificado de firma de código o
+    Azure Trusted Signing). Si a un amigo le salta: Seguridad de Windows → Historial de protección →
+    elemento → "Permitir en el dispositivo" solo si el SHA-256 coincide con el publicado.
 17. El motor no se publica en el repo público (licencia del código de la descompilación no
-    declarada); el paquete completo se comparte en privado a criterio del propietario.
-18. La release pública v0.1.0-preview.1 queda en **borrador** hasta el playtest con varios PCs.
+    declarada): desde preview.3 se compila en cada PC durante la instalación.
+18. La release pública v0.1.0-preview.1 sigue en **borrador** (se puede borrar).
+18b. Los launchers preview.1/preview.2 ya instalados se actualizan solos a preview.3, pero después
+    hay que pulsar **Preparar** (el motor no viene en la actualización). Lo más simple: ejecutar el
+    `Setup.exe` de preview.3.
 
 ## Menores
 

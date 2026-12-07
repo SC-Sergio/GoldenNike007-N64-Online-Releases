@@ -13,13 +13,15 @@ Repositorio **público de distribución** del launcher y del canal de actualizac
 |---|---|
 | `channels/beta/latest.json` (+ `.sig`) | Manifiesto del canal beta que consulta el launcher, firmado con Ed25519 |
 | `keys/release_ed25519.pub.txt` | Clave pública para verificar las firmas |
-| Releases de GitHub | Paquete de actualización del **launcher** (sin motor) y su SHA-256 |
+| Releases de GitHub | **Instalador completo** (`…-Setup.exe`) y paquete de actualización del launcher, con sus SHA-256. Ninguno contiene el motor: el instalador lo **compila en tu PC** desde código público fijado ([docs/ENGINE_LOCAL_BUILD.md](docs/ENGINE_LOCAL_BUILD.md)) |
 | `docs/` | Instalación, guía de partida con amigos, problemas conocidos, licencias, sistema de actualización |
 | `release-notes/` | Notas de cada versión |
 
 ## Estado
 
-`v0.1.0-preview.2` — **Beta experimental** (prerelease): nueva identidad visual y launcher renovado. Ejecutables sin firma Authenticode: SmartScreen avisa y Microsoft Defender puede marcar el launcher como falso positivo (ver [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)).
+`v0.1.0-preview.3` — **Beta experimental** (prerelease): **instalador completo**. Descarga [`GoldenEye007-Online-HD-v0.1.0-preview.3-Setup.exe`](https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases/releases/download/v0.1.0-preview.3/GoldenEye007-Online-HD-v0.1.0-preview.3-Setup.exe), pulsa INSTALAR y espera a que prepare el motor (2–15 min, ~220 MB la primera vez; no hay que instalar compiladores ni escribir comandos). Después el launcher te pide tu ROM. Guía: [docs/INSTALLATION.md](docs/INSTALLATION.md).
+
+Ejecutables sin firma Authenticode: SmartScreen puede avisar. Microsoft Defender marcó preview.1/preview.2 como falso positivo; ver [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 
 ## Verificar un manifiesto
 
