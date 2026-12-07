@@ -2,18 +2,16 @@
   "schema": 1,
   "product": "ge007-online-hd",
   "channel": "beta",
-  "version": "0.1.0-preview.3",
-  "published": "2026-12-07T02:49:46Z",
-  "protocol": 2,
+  "version": "0.1.0-preview.4",
+  "published": "2026-12-07T11:00:02Z",
+  "protocol": 3,
   "min_compatible": "0.1.0-preview.0",
   "package": {
-    "url": "https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases/releases/download/v0.1.0-preview.3/GoldenEye007-Online-HD-launcher-v0.1.0-preview.3-update.zip",
-    "size": 3161770,
-    "sha256": "aec6d52cf46c7d568917d4a37258bdf8d223bd58f790356010206b2d9a810819"
+    "url": "https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases/releases/download/v0.1.0-preview.4/GoldenEye007-Online-HD-launcher-v0.1.0-preview.4-update.zip",
+    "size": 3287652,
+    "sha256": "d578f3413803e5ad8309a122786549e1580000c43413b80cc79f622bba0ff077"
   },
   "notes": [
-    "Instalador completo: prepara el motor en tu PC (sin compiladores ni comandos)",
-    "Reparar repara: repone ficheros del launcher y reconstruye el motor",
-    "Si falta el motor se muestra Instalacion incompleta (antes decia Estas al dia)"
+    "Multijugador estabilizado: combate y desincronizacion corregidos, invitacion unica con comprobacion previa, launcher de tres botones, ZIP de diagnostico. Incompatible con preview.3 en red: actualizad todos."
   ]
 }

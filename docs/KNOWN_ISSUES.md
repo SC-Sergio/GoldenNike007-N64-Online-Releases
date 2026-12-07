@@ -1,4 +1,23 @@
-# Problemas conocidos — v0.1.0-preview.3
+# Problemas conocidos — v0.1.0-preview.4
+
+## Nuevo en preview.4
+
+0a. **No es compatible con preview.3** (protocolo de red v3). Todos los jugadores deben tener
+    preview.4. La comprobación previa del launcher avisa si el anfitrión tiene otra versión.
+0b. **Sin validar todavía entre PCs independientes**. Las correcciones de combate, desync y
+    teclado/ratón están verificadas con el motor real, pero en un solo PC con varios procesos. El
+    siguiente playtest lo confirmará (REAL_PLAYTEST_001.md).
+0c. **Mandos físicos sin probar en preview.4** (no hay mando en el PC de pruebas). En online se usa
+    el último mando que se haya tocado; el teclado y el ratón siempre funcionan a la vez.
+0d. **Retardo del ratón**: en lockstep la cámara sigue a la simulación confirmada, unos 50 ms con
+    retardo 3. No se adelanta la cámara local porque provocaría impactos que no cuentan; para eso
+    hace falta rollback (v0.3). Lo que ayuda: **Perfil baja latencia** (Configuración) y retardo 2
+    en la sala si el ping lo permite.
+0e. **Cooldown de daño**: tras un impacto hay unos frames en los que otros impactos no restan
+    vida. Es diseño original. El ZIP lo registra como `blocked_damage_cooldown`.
+0f. Las versiones anteriores a preview.4 no responden a la comprobación previa. El launcher lo
+    indica como "no contesta".
+
 
 ## Pendiente de verificar con varios PCs
 
@@ -8,8 +27,9 @@
    **exclusiva** fue estable en todas las ejecuciones. Hipótesis: artefacto de correr los dos
    jugadores en la misma pantalla (lockstep espera al proceso tapado). Ver GRAPHICS_BENCHMARKS.md.
    Si se nota en el playtest, usar pantalla completa exclusiva (F10 → VIDEO).
-2. Bajas, daño y marcador entre jugadores no se han ejercitado con personas (la entrada de las
-   pruebas es guionizada). La coherencia del estado sí está cubierta (0 desync).
+2. ~~Bajas, daño y marcador no ejercitados~~ El playtest 001 mostró que fallaban, por la
+   desincronización del arma. Está corregido en preview.4 y probado con la matriz de combate en un
+   PC.
 
 ## Limitaciones de red
 
@@ -29,8 +49,10 @@
     existen en F10). Ultra Remastered no existe.
 12. Texturas HD comunitarias: el pack GhostlyDark es formato GLideN64, incompatible y sin licencia.
 13. Selección visual de escenarios con miniaturas, iconos dinámicos de mando, aim-assist.
-14. La sala del juego es el overlay F9/F10 heredado del fork (funcional pero de estilo "herramienta");
-    no hay todavía un menú principal rediseñado dentro del juego.
+14. La sala del juego sigue siendo el overlay F9. En preview.4 está traducida y simplificada (4
+    plazas, invitación, COPIAR), pero no hay todavía un menú principal rediseñado dentro del juego.
+    La fuente del juego no tiene '@': la invitación se ve como `CÓDIGO  IP`, y COPIAR pone
+    `CÓDIGO@IP`.
 15. ~~Instalador `Setup.exe` sin motor~~ **Resuelto en preview.3**: el instalador público construye
     el motor en el PC del jugador (ENGINE_LOCAL_BUILD.md). Requisitos: Internet la primera vez
     (~220 MB), ~3 GB libres durante la instalación, 2–15 min.
@@ -67,6 +89,7 @@
 
 ## Menores
 
-19. El launcher no muestra todavía el ping de la sala (está en F9 dentro del juego).
-20. En la captura `01_launcher_first_run.png` aparece el diálogo del firewall superpuesto (prueba
-    de "Crear sala"); `02_launcher_rom_wizard.png` es la captura limpia.
+19. El launcher muestra la latencia en la comprobación previa. El ping durante la partida está en F9.
+20. Algunas evidencias antiguas (preview.1–3) contenían la IP de Tailscale y la de LAN del PC del
+    propietario. Ya están enmascaradas, pero siguen en el historial del repositorio privado: no se
+    reescribe sin force-push.

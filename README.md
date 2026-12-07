@@ -19,7 +19,7 @@ Repositorio **público de distribución** del launcher y del canal de actualizac
 
 ## Estado
 
-`v0.1.0-preview.3` — **Beta experimental** (prerelease): **instalador completo**. Descarga [`GoldenEye007-Online-HD-v0.1.0-preview.3-Setup.exe`](https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases/releases/download/v0.1.0-preview.3/GoldenEye007-Online-HD-v0.1.0-preview.3-Setup.exe), pulsa INSTALAR y espera a que prepare el motor (2–15 min, ~220 MB la primera vez; no hay que instalar compiladores ni escribir comandos). Después el launcher te pide tu ROM. Guía: [docs/INSTALLATION.md](docs/INSTALLATION.md).
+`v0.1.0-preview.4` — **Beta experimental** (prerelease): **multijugador estabilizado** (combate y desincronización corregidos, invitación única con comprobación previa, launcher de tres botones, ZIP de diagnóstico). Descarga [`GoldenEye007-Online-HD-v0.1.0-preview.4-Setup.exe`](https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases/releases/download/v0.1.0-preview.4/GoldenEye007-Online-HD-v0.1.0-preview.4-Setup.exe) y pulsa INSTALAR; espera a que prepare el motor (2–15 min, ~220 MB la primera vez). Si tienes preview.3, el launcher se actualiza solo. **Todos los jugadores deben tener la misma versión.** Guías: [docs/INSTALLATION.md](docs/INSTALLATION.md), [docs/PLAYTEST_GUIDE.md](docs/PLAYTEST_GUIDE.md).
 
 Ejecutables sin firma Authenticode: SmartScreen puede avisar. Microsoft Defender marcó preview.1/preview.2 como falso positivo; ver [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 
